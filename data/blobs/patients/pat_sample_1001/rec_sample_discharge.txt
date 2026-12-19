@@ -1,0 +1,5 @@
+SWASTHYA Sample Hospital Discharge Summary
+Hospital: Arogya Care Hospital (Sample)
+Patient: Ananya Verma (SW-4821)
+Diagnosis: Routine Viral Recovery
+Advice: Hydration and rest for 5 days.

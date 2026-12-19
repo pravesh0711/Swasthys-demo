@@ -1,0 +1,18 @@
+{
+  "displayName": "[Cloud Run] SWASTHYA 5xx Availability Fast Burn",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "5xx error ratio exceeds 1.44% over 5m and 1h (>1 req/s min volume)",
+      "conditionPrometheusQueryLanguage": {
+        "query": "(sum(rate(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"swasthya-web\",response_code_class=\"5xx\"}[5m])) by (service_name,location) / sum(rate(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"swasthya-web\"}[5m])) by (service_name,location) > (1 - 0.999) * 14.4) and (sum(rate(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"swasthya-web\",response_code_class=\"5xx\"}[1h])) by (service_name,location) / sum(rate(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"swasthya-web\"}[1h])) by (service_name,location) > (1 - 0.999) * 14.4) and (sum(rate(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"swasthya-web\"}[1h])) by (service_name,location) > 1.0)",
+        "duration": "300s"
+      }
+    }
+  ],
+  "userLabels": {
+    "severity": "critical",
+    "service": "swasthya-web",
+    "created-with-google-skill": "cloud-run-alert-configuration"
+  }
+}

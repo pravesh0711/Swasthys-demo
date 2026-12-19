@@ -1,0 +1,4 @@
+/.dockerignore
+/.env.example
+/.gcloudignore
+/node_modules

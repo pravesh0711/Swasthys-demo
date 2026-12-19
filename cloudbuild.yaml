@@ -1,0 +1,61 @@
+substitutions:
+  _REGION: asia-south1
+  _SERVICE_NAME: swasthya-web
+  _AR_REPO: swasthya-repo
+  _RUNTIME_SA: swasthya-run-sa@${PROJECT_ID}.iam.gserviceaccount.com
+  _BUCKET_NAME: ${PROJECT_ID}-swasthya-records
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - name: node:22-slim
+    id: test
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        npm ci
+        npm test
+
+  - name: gcr.io/cloud-builders/docker
+    id: build
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}:${SHORT_SHA}
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}:latest
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    id: push
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    id: deploy
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE_NAME}
+      - --project=${PROJECT_ID}
+      - --region=${_REGION}
+      - --image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}:${SHORT_SHA}
+      - --service-account=${_RUNTIME_SA}
+      - --port=8080
+      - --cpu=1
+      - --memory=512Mi
+      - --min-instances=0
+      - --max-instances=2
+      - --no-invoker-iam-check
+      - --set-env-vars=NODE_ENV=production,DB_MODE=firestore,BLOB_MODE=gcs,GCP_PROJECT_ID=${PROJECT_ID},GCS_BUCKET=${_BUCKET_NAME},SEED_SAMPLE_DATA=true
+      - --set-secrets=QR_TOKEN_SECRET=swasthya-qr-secret:latest,SESSION_SECRET=swasthya-session-secret:latest,KYC_HASH_PEPPER=swasthya-kyc-pepper:latest,CRON_TOKEN=swasthya-cron-token:latest
+      - --quiet
+
+images:
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}:${SHORT_SHA}
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE_NAME}:latest

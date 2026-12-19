@@ -1,0 +1,18 @@
+{
+  "displayName": "[Cloud Run] SWASTHYA Container Memory Saturation (>=90% P95)",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "P95 container memory utilization >= 90%",
+      "conditionPrometheusQueryLanguage": {
+        "query": "histogram_quantile(0.95, sum(rate(run_googleapis_com:container_memory_utilizations_bucket{monitored_resource=\"cloud_run_revision\",service_name=\"swasthya-web\"}[5m])) by (le,service_name,location)) >= 0.90",
+        "duration": "300s"
+      }
+    }
+  ],
+  "userLabels": {
+    "severity": "critical",
+    "service": "swasthya-web",
+    "created-with-google-skill": "cloud-run-alert-configuration"
+  }
+}

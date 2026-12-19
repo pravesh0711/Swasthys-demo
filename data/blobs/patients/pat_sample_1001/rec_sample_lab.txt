@@ -1,0 +1,4 @@
+SWASTHYA Sample Patient-Uploaded Lab Report
+Patient: Ananya Verma (SW-4821)
+Hemoglobin: 13.4 g/dL
+Fasting Glucose: 92 mg/dL

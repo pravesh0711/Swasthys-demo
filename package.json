@@ -1,0 +1,24 @@
+{
+  "name": "swasthya",
+  "version": "1.0.0",
+  "description": "SWASTHYA — Patient-Owned Health Records Platform (Powered by OriginStack.ai)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/app.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^7.11.0",
+    "@google-cloud/storage": "^7.15.0",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^6.10.0",
+    "pdfkit": "^0.16.0",
+    "qrcode": "^1.5.4"
+  }
+}

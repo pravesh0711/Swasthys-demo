@@ -1,0 +1,391 @@
+{
+  "email_templates": {
+    "mailbox_verification": {
+      "key": "mailbox_verification",
+      "name": "Mailbox Verification",
+      "enabled": true,
+      "subject": "Verify your SWASTHYA mailbox",
+      "description": "Sent on registration before any Health Card PDF is mailed.",
+      "id": "mailbox_verification",
+      "updatedAt": "2026-12-18T08:15:26.125Z"
+    },
+    "patient_welcome_pdf": {
+      "key": "patient_welcome_pdf",
+      "name": "Patient Welcome + Health Card PDF",
+      "enabled": true,
+      "subject": "Your SWASTHYA Health ID, QR & PDF Card",
+      "description": "Sent only after mailbox verification with Health ID, QR, and PDF attached.",
+      "id": "patient_welcome_pdf",
+      "updatedAt": "2026-12-18T08:15:26.125Z"
+    },
+    "hospital_welcome": {
+      "key": "hospital_welcome",
+      "name": "Hospital Onboarding",
+      "enabled": true,
+      "subject": "Welcome to SWASTHYA Hospital Portal",
+      "description": "Branded onboarding confirmation for hospital desk & admin accounts.",
+      "id": "hospital_welcome",
+      "updatedAt": "2026-12-18T08:15:26.125Z"
+    },
+    "insurer_welcome": {
+      "key": "insurer_welcome",
+      "name": "Insurer Onboarding",
+      "enabled": true,
+      "subject": "Welcome to SWASTHYA Insurer Portal",
+      "description": "Branded onboarding confirmation for insurer accounts.",
+      "id": "insurer_welcome",
+      "updatedAt": "2026-12-18T08:15:26.125Z"
+    },
+    "profile_approved": {
+      "key": "profile_approved",
+      "name": "Desk Profile Approved (/claim Ready)",
+      "enabled": true,
+      "subject": "Your SWASTHYA Health Profile is Approved — Claim Now",
+      "description": "Notifies patient after Super Admin approves a hospital-created profile.",
+      "id": "profile_approved",
+      "updatedAt": "2026-12-18T08:15:26.125Z"
+    },
+    "login_alert": {
+      "key": "login_alert",
+      "name": "New Device Login Alert",
+      "enabled": true,
+      "subject": "SWASTHYA Security Alert: New Device Sign-In",
+      "description": "Deduplicated per device fingerprint.",
+      "id": "login_alert",
+      "updatedAt": "2026-12-18T08:15:26.125Z"
+    },
+    "consent_notification": {
+      "key": "consent_notification",
+      "name": "Consent Request / Update",
+      "enabled": true,
+      "subject": "SWASTHYA Consent Activity Notice",
+      "description": "Notifies when consent is requested, approved, narrowed, or revoked.",
+      "id": "consent_notification",
+      "updatedAt": "2026-12-18T08:15:26.125Z"
+    }
+  },
+  "users": {
+    "usr_sample_patient": {
+      "id": "usr_sample_patient",
+      "email": "patient.sample@swasthya.org",
+      "passwordHash": "d351234a58c2a026b31208598d59d11f:38561d425080ecb3d4896a401a36bf45836c73d4cd66d26cf3a31f53860275d80cf3896133066ce8084eb807594e73188a9a62e94ab448ea9b4c5ed97c843b8b",
+      "role": "PATIENT",
+      "fullName": "Ananya Verma (Sample)",
+      "patientId": "pat_sample_1001",
+      "healthId": "SW-4821",
+      "mailboxVerified": true,
+      "isSample": true,
+      "createdAt": "2026-12-18T08:15:26.156Z"
+    },
+    "usr_sample_hospital": {
+      "id": "usr_sample_hospital",
+      "email": "hospital.sample@swasthya.org",
+      "passwordHash": "d351234a58c2a026b31208598d59d11f:38561d425080ecb3d4896a401a36bf45836c73d4cd66d26cf3a31f53860275d80cf3896133066ce8084eb807594e73188a9a62e94ab448ea9b4c5ed97c843b8b",
+      "role": "HOSPITAL",
+      "fullName": "Priya Nair (Sample Desk)",
+      "orgName": "Arogya Care Hospital (Sample)",
+      "mailboxVerified": true,
+      "isSample": true,
+      "createdAt": "2026-12-18T08:15:26.156Z"
+    },
+    "usr_sample_insurer": {
+      "id": "usr_sample_insurer",
+      "email": "insurer.sample@swasthya.org",
+      "passwordHash": "d351234a58c2a026b31208598d59d11f:38561d425080ecb3d4896a401a36bf45836c73d4cd66d26cf3a31f53860275d80cf3896133066ce8084eb807594e73188a9a62e94ab448ea9b4c5ed97c843b8b",
+      "role": "INSURER",
+      "fullName": "Rohan Mehta (Sample Claims)",
+      "orgName": "Suraksha Health Insurance (Sample)",
+      "mailboxVerified": true,
+      "isSample": true,
+      "createdAt": "2026-12-18T08:15:26.156Z"
+    },
+    "usr_sample_admin": {
+      "id": "usr_sample_admin",
+      "email": "admin.sample@swasthya.org",
+      "passwordHash": "d351234a58c2a026b31208598d59d11f:38561d425080ecb3d4896a401a36bf45836c73d4cd66d26cf3a31f53860275d80cf3896133066ce8084eb807594e73188a9a62e94ab448ea9b4c5ed97c843b8b",
+      "role": "ADMIN",
+      "fullName": "Vikram Rao (Sample Admin)",
+      "orgName": "SWASTHYA Platform Admin",
+      "mailboxVerified": true,
+      "isSample": true,
+      "createdAt": "2026-12-18T08:15:26.156Z"
+    }
+  },
+  "patient_profiles": {
+    "pat_sample_1001": {
+      "id": "pat_sample_1001",
+      "healthId": "SW-4821",
+      "userId": "usr_sample_patient",
+      "fullName": "Ananya Verma (Sample)",
+      "contactEmail": "patient.sample@swasthya.org",
+      "kycType": "AADHAAR",
+      "kycLast4Hash": "e1abf9f4dd970e0e37c634217a09086e4e55ff7e4e7af4b5e888b2a423bfea3b",
+      "status": "ACTIVE",
+      "storageUsedBytes": 312,
+      "storageQuotaBytes": 1073741824,
+      "isSample": true,
+      "createdAt": "2026-12-18T08:15:26.156Z"
+    },
+    "pat_sample_pending": {
+      "id": "pat_sample_pending",
+      "healthId": "SW-9104",
+      "userId": null,
+      "fullName": "Karthik Iyer (Sample Pending)",
+      "contactEmail": "karthik.pending@swasthya.org",
+      "kycType": "PAN",
+      "kycLast4Hash": "8daa738c58a868d4825389236c4fb32fa954f03568b9dc3e96b994bd8352fcf4",
+      "status": "PENDING",
+      "createdByHospitalId": "usr_sample_hospital",
+      "createdByHospitalName": "Arogya Care Hospital (Sample)",
+      "storageUsedBytes": 0,
+      "storageQuotaBytes": 1073741824,
+      "isSample": true,
+      "createdAt": "2026-12-18T08:15:26.156Z"
+    }
+  },
+  "records": {
+    "rec_sample_lab": {
+      "id": "rec_sample_lab",
+      "patientId": "pat_sample_1001",
+      "healthId": "SW-4821",
+      "title": "Annual Blood Panel (Sample)",
+      "recordType": "LAB_REPORT",
+      "sourceRole": "PATIENT",
+      "sourceHospitalId": null,
+      "sourceLabel": "Uploaded by Patient",
+      "mimeType": "text/plain",
+      "fileName": "annual-blood-panel.txt",
+      "originalSizeBytes": 124,
+      "storedSizeBytes": 124,
+      "compression": "NONE",
+      "gcsObjectPath": "patients/pat_sample_1001/rec_sample_lab.txt",
+      "sha256": "b530c08e4c47fb098d2d6b9b8a7e4b7c3d53691bf6caf75b6f380478f362aea6",
+      "lastAccessedAt": "2026-12-08T08:15:26.252Z",
+      "createdAt": "2026-12-18T08:15:26.156Z"
+    },
+    "rec_sample_discharge": {
+      "id": "rec_sample_discharge",
+      "patientId": "pat_sample_1001",
+      "healthId": "SW-4821",
+      "title": "OPD Discharge Summary (Sample)",
+      "recordType": "DISCHARGE_SUMMARY",
+      "sourceRole": "HOSPITAL",
+      "sourceHospitalId": "usr_sample_hospital",
+      "sourceLabel": "Uploaded by Arogya Care Hospital (Sample)",
+      "mimeType": "text/plain",
+      "fileName": "opd-discharge-summary.txt",
+      "originalSizeBytes": 188,
+      "storedSizeBytes": 188,
+      "compression": "NONE",
+      "gcsObjectPath": "patients/pat_sample_1001/rec_sample_discharge.txt",
+      "sha256": "1cfe74f93d15af1a59835fdfb3b9a2684610fbf54af036c757c1acf1b0923150",
+      "lastAccessedAt": "2026-12-08T08:15:26.269Z",
+      "createdAt": "2026-12-18T08:15:26.156Z"
+    }
+  },
+  "consents": {
+    "con_sample_insurer": {
+      "id": "con_sample_insurer",
+      "patientId": "pat_sample_1001",
+      "granteeId": "usr_sample_insurer",
+      "granteeRole": "INSURER",
+      "granteeName": "Suraksha Health Insurance (Sample)",
+      "purpose": "Cashless claim verification for OPD discharge",
+      "requestedRecordTypes": [
+        "DISCHARGE_SUMMARY",
+        "LAB_REPORT"
+      ],
+      "allowedRecordTypes": [
+        "DISCHARGE_SUMMARY",
+        "LAB_REPORT"
+      ],
+      "allowedRecordIds": [],
+      "durationHours": 72,
+      "status": "REQUESTED",
+      "expiresAt": null,
+      "requestedAt": "2026-12-18T08:15:26.156Z",
+      "updatedAt": "2026-12-18T08:15:26.156Z",
+      "revokedAt": null
+    }
+  },
+  "audit_logs": {
+    "aud_00000001_5ca9e08e1282c904b896e5e3": {
+      "id": "aud_00000001_5ca9e08e1282c904b896e5e3",
+      "seq": 1,
+      "prevHash": "GENESIS",
+      "actorId": "usr_sample_patient",
+      "actorRole": "PATIENT",
+      "action": "SAMPLE_PROFILE_INITIALIZED",
+      "patientId": "pat_sample_1001",
+      "targetId": "SW-4821",
+      "metadata": {
+        "healthId": "SW-4821"
+      },
+      "timestamp": "2026-12-18T08:15:26.279Z",
+      "entryHash": "3d2d2895074f458e2abcf1cf586a12513d91bde8cda5e240954f0cb10ad78453"
+    },
+    "aud_00000002_b3d1ce6cd87f692fedf2ef59": {
+      "id": "aud_00000002_b3d1ce6cd87f692fedf2ef59",
+      "seq": 2,
+      "prevHash": "3d2d2895074f458e2abcf1cf586a12513d91bde8cda5e240954f0cb10ad78453",
+      "actorId": "usr_sample_patient",
+      "actorRole": "PATIENT",
+      "action": "USER_LOGIN",
+      "patientId": "pat_sample_1001",
+      "targetId": "usr_sample_patient",
+      "metadata": {
+        "deviceFingerprint": "15f5c88ec8123ca87f53c392",
+        "loginAlertStatus": "sent"
+      },
+      "timestamp": "2026-12-18T08:41:02.402Z",
+      "entryHash": "13bd3e81bdff09f55fda5c6985b85fdf1d6099554b41e45e389556141e0893fe"
+    },
+    "aud_00000003_b81a0a4d7f3d023cd855d095": {
+      "id": "aud_00000003_b81a0a4d7f3d023cd855d095",
+      "seq": 3,
+      "prevHash": "13bd3e81bdff09f55fda5c6985b85fdf1d6099554b41e45e389556141e0893fe",
+      "actorId": "usr_sample_patient",
+      "actorRole": "PATIENT",
+      "action": "USER_LOGOUT",
+      "patientId": "pat_sample_1001",
+      "targetId": "usr_sample_patient",
+      "metadata": {},
+      "timestamp": "2026-12-18T08:41:45.800Z",
+      "entryHash": "67c5130fdc5435114c9e70e08e2e06629dd78f4d2b36daab4f26a857c16453b1"
+    },
+    "aud_00000004_d97a3da3653f081c2bc31e10": {
+      "id": "aud_00000004_d97a3da3653f081c2bc31e10",
+      "seq": 4,
+      "prevHash": "67c5130fdc5435114c9e70e08e2e06629dd78f4d2b36daab4f26a857c16453b1",
+      "actorId": "usr_sample_hospital",
+      "actorRole": "HOSPITAL",
+      "action": "USER_LOGIN",
+      "patientId": null,
+      "targetId": "usr_sample_hospital",
+      "metadata": {
+        "deviceFingerprint": "15f5c88ec8123ca87f53c392",
+        "loginAlertStatus": "sent"
+      },
+      "timestamp": "2026-12-18T08:41:50.806Z",
+      "entryHash": "a95f825d7f8cd0ad00d23fe81efe374e64b491157594a1f90bed9f27a0a377aa"
+    },
+    "aud_00000005_a432bb544f3df4c71f191752": {
+      "id": "aud_00000005_a432bb544f3df4c71f191752",
+      "seq": 5,
+      "prevHash": "a95f825d7f8cd0ad00d23fe81efe374e64b491157594a1f90bed9f27a0a377aa",
+      "actorId": "usr_sample_hospital",
+      "actorRole": "HOSPITAL",
+      "action": "USER_LOGOUT",
+      "patientId": null,
+      "targetId": "usr_sample_hospital",
+      "metadata": {},
+      "timestamp": "2026-12-18T08:42:10.310Z",
+      "entryHash": "6b941cae952472a71fb5d6ae9e7d572504a29d5d425c4c04985716fc56dc6070"
+    }
+  },
+  "meta": {
+    "audit_head": {
+      "id": "audit_head",
+      "seq": 5,
+      "lastHash": "6b941cae952472a71fb5d6ae9e7d572504a29d5d425c4c04985716fc56dc6070",
+      "updatedAt": "2026-12-18T08:42:10.310Z"
+    }
+  },
+  "email_jobs": {
+    "eml_7bfd8adf532e1b9799045d50": {
+      "id": "eml_7bfd8adf532e1b9799045d50",
+      "userId": "usr_sample_patient",
+      "toEmail": "patient.sample@swasthya.org",
+      "templateKey": "patient_welcome_pdf",
+      "dedupeKey": "sample_welcome:usr_sample_patient",
+      "dedupedCount": 0,
+      "vars": {
+        "fullName": "Ananya Verma (Sample)",
+        "healthId": "SW-4821",
+        "role": "PATIENT"
+      },
+      "status": "delivered",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "nextRetryAt": "2026-12-18T08:15:26.288Z",
+      "requiresMailboxVerified": true,
+      "hasHealthCardPdf": true,
+      "lastError": null,
+      "createdAt": "2026-12-18T08:15:26.288Z",
+      "updatedAt": "2026-12-18T08:15:26.433Z",
+      "sentAt": "2026-12-18T08:15:26.320Z",
+      "attachmentNames": [
+        "SW-4821-health-card.pdf"
+      ],
+      "deliveredAt": "2026-12-18T08:15:26.433Z"
+    },
+    "eml_04d27672f34d1faf036ee917": {
+      "id": "eml_04d27672f34d1faf036ee917",
+      "userId": "usr_sample_patient",
+      "toEmail": "patient.sample@swasthya.org",
+      "templateKey": "login_alert",
+      "dedupeKey": "login_alert:usr_sample_patient:15f5c88ec8123ca87f53c392",
+      "dedupedCount": 0,
+      "vars": {
+        "fullName": "Ananya Verma (Sample)",
+        "deviceLabel": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+      },
+      "status": "delivered",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "nextRetryAt": "2026-12-18T08:41:02.379Z",
+      "requiresMailboxVerified": false,
+      "hasHealthCardPdf": false,
+      "lastError": null,
+      "createdAt": "2026-12-18T08:41:02.379Z",
+      "updatedAt": "2026-12-18T08:41:02.399Z",
+      "sentAt": "2026-12-18T08:41:02.395Z",
+      "attachmentNames": [],
+      "deliveredAt": "2026-12-18T08:41:02.399Z"
+    },
+    "eml_3b68e6463188f8cd0d870341": {
+      "id": "eml_3b68e6463188f8cd0d870341",
+      "userId": "usr_sample_hospital",
+      "toEmail": "hospital.sample@swasthya.org",
+      "templateKey": "login_alert",
+      "dedupeKey": "login_alert:usr_sample_hospital:15f5c88ec8123ca87f53c392",
+      "dedupedCount": 0,
+      "vars": {
+        "fullName": "Priya Nair (Sample Desk)",
+        "deviceLabel": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+      },
+      "status": "delivered",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "nextRetryAt": "2026-12-18T08:41:50.784Z",
+      "requiresMailboxVerified": false,
+      "hasHealthCardPdf": false,
+      "lastError": null,
+      "createdAt": "2026-12-18T08:41:50.784Z",
+      "updatedAt": "2026-12-18T08:41:50.803Z",
+      "sentAt": "2026-12-18T08:41:50.799Z",
+      "attachmentNames": [],
+      "deliveredAt": "2026-12-18T08:41:50.803Z"
+    }
+  },
+  "login_devices": {
+    "usr_sample_patient_15f5c88ec8123ca87f53c392": {
+      "id": "usr_sample_patient_15f5c88ec8123ca87f53c392",
+      "userId": "usr_sample_patient",
+      "deviceFingerprint": "15f5c88ec8123ca87f53c392",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "firstSeenAt": "2026-12-18T08:41:02.368Z",
+      "lastSeenAt": "2026-12-18T08:41:02.368Z",
+      "alertCount": 1
+    },
+    "usr_sample_hospital_15f5c88ec8123ca87f53c392": {
+      "id": "usr_sample_hospital_15f5c88ec8123ca87f53c392",
+      "userId": "usr_sample_hospital",
+      "deviceFingerprint": "15f5c88ec8123ca87f53c392",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "firstSeenAt": "2026-12-18T08:41:50.773Z",
+      "lastSeenAt": "2026-12-18T08:41:50.773Z",
+      "alertCount": 1
+    }
+  }
+}
